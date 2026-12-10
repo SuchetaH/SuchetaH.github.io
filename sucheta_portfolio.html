@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Sucheta C Halaki, Computer Science Engineering student at REVA University.">
+  <title>Sucheta C Halaki | CSE Portfolio</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --ink: #20251f;
+      --muted: #687067;
+      --green: #315b45;
+      --green-dark: #203e30;
+      --gold: #b18b4b;
+      --line: #e7e6df;
+      --shadow: 0 18px 50px rgba(31, 47, 36, .08);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(247, 246, 242, .9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(231, 230, 223, .85);
+    }
+    .nav {
+      min-height: 72px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .brand { text-decoration: none; font-weight: 800; letter-spacing: -.04em; font-size: 1.1rem; }
+    .brand span { color: var(--gold); }
+    .nav-links { display: flex; gap: 25px; align-items: center; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 600;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--green); }
+    .hero { padding: 104px 0 90px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.45fr .75fr; align-items: center; gap: 65px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--green); font-weight: 750; font-size: .78rem;
+      letter-spacing: .14em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+    h1 {
+      margin: 18px 0 12px; max-width: 760px;
+      font-size: clamp(3rem, 7vw, 5.7rem); line-height: .99;
+      letter-spacing: -.075em; font-weight: 800;
+    }
+    h1 span { color: var(--green); }
+    .hero-role { font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 650; margin: 22px 0 8px; }
+    .hero-copy { color: var(--muted); max-width: 590px; font-size: 1.05rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 19px; border-radius: 999px; text-decoration: none;
+      font-weight: 700; font-size: .92rem; border: 1px solid var(--green);
+      transition: transform .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--green); color: white; }
+    .button-primary:hover { background: var(--green-dark); }
+    .button-secondary { color: var(--green); background: transparent; }
+    .hero-card {
+      position: relative; min-height: 330px; padding: 30px;
+      border-radius: 30px; background: var(--green); color: white;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
+      isolation: isolate;
+    }
+    .hero-card::before, .hero-card::after {
+      content: ""; position: absolute; border: 1px solid rgba(255,255,255,.18);
+      border-radius: 50%; z-index: -1;
+    }
+    .hero-card::before { width: 250px; height: 250px; right: -75px; top: -65px; }
+    .hero-card::after { width: 175px; height: 175px; right: -35px; top: -27px; }
+    .monogram { font-size: 5.5rem; line-height: 1; font-weight: 800; letter-spacing: -.1em; color: #e7d7b7; }
+    .hero-card small { color: #d8e2da; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+    .hero-card strong { display: block; font-size: 1.35rem; margin-top: 8px; }
+    section { padding: 82px 0; }
+    .section-heading { margin-bottom: 35px; }
+    .section-kicker { color: var(--gold); text-transform: uppercase; letter-spacing: .15em; font-size: .75rem; font-weight: 800; }
+    h2 { margin: 7px 0 0; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.055em; line-height: 1.1; }
+    .section-intro { max-width: 650px; color: var(--muted); margin: 14px 0 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .panel, .project-card, .goal-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .about-copy { padding: 30px; }
+    .about-copy p { margin-top: 0; color: var(--muted); }
+    .education-card { padding: 30px; background: #eeeee7; border-radius: var(--radius); }
+    .education-card .label { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; }
+    .education-card h3 { font-size: 1.35rem; line-height: 1.3; margin: 10px 0 4px; }
+    .education-card p { color: var(--muted); margin: 0; }
+    .education-meta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 23px; }
+    .chip { background: white; border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; font-size: .82rem; font-weight: 650; }
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .project-card { padding: 25px; display: flex; flex-direction: column; min-height: 275px; }
+    .project-number { color: var(--gold); font-weight: 800; font-size: .8rem; letter-spacing: .12em; }
+    .project-card h3 { margin: 14px 0 9px; font-size: 1.2rem; line-height: 1.3; letter-spacing: -.025em; }
+    .project-card p { margin: 0 0 22px; color: var(--muted); font-size: .94rem; }
+    .project-link { color: var(--green); text-decoration: none; font-weight: 750; margin-top: auto; }
+    .project-link:hover { text-decoration: underline; }
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 12px; }
+    .skill {
+      padding: 12px 17px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 12px; font-weight: 650; box-shadow: 0 5px 18px rgba(31,47,36,.04);
+    }
+    .goals-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; align-items: stretch; }
+    .goal-card { padding: 32px; }
+    .goal-card p { color: var(--muted); margin-bottom: 0; }
+    .goal-aside { background: var(--green); color: white; border-radius: var(--radius); padding: 32px; }
+    .goal-aside p { color: #dce5de; }
+    .goal-aside .big-word { font-size: 2.5rem; line-height: 1.1; font-weight: 800; letter-spacing: -.06em; margin: 18px 0; }
+    .contact { background: #eeeee7; }
+    .contact-inner { display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+    .contact-inner p { color: var(--muted); max-width: 570px; }
+    footer { padding: 25px 0; color: var(--muted); font-size: .86rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    :focus-visible { outline: 3px solid #c6a66d; outline-offset: 4px; }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr .7fr; gap: 30px; }
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: .82rem; }
+    }
+    @media (max-width: 650px) {
+      .container { width: min(100% - 32px, 520px); }
+      .nav { align-items: flex-start; flex-direction: column; padding: 15px 0 13px; gap: 10px; }
+      .nav-links { width: 100%; overflow-x: auto; padding-bottom: 3px; gap: 19px; }
+      .nav-links a { white-space: nowrap; }
+      .hero { padding: 68px 0 58px; }
+      .hero-grid, .about-grid, .goals-grid { grid-template-columns: 1fr; }
+      .hero-card { min-height: 230px; }
+      .monogram { font-size: 4rem; }
+      section { padding: 62px 0; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 230px; }
+      .contact-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home">Sucheta<span>.</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#goals">Career Goals</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Aspiring Computer Science Professional</span>
+          <h1>Sucheta C <span>Halaki</span></h1>
+          <p class="hero-role">Computer Science Engineering Student</p>
+          <p class="hero-copy">Curious about technology, driven by innovation, and committed to continuous learning. I’m building my foundation in computer science while exploring how technology can make a meaningful difference.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#about">Get to know me</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Education summary">
+          <div class="monogram" aria-hidden="true">SH</div>
+          <div>
+            <small>Currently studying</small>
+            <strong>B.Tech · Computer Science</strong>
+            <small>REVA University · Bengaluru</small>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">A little about me</span>
+          <h2>Learning today. Building for tomorrow.</h2>
+        </div>
+        <div class="about-grid">
+          <article class="panel about-copy">
+            <p>I’m a third-semester Computer Science and Engineering student at REVA University, Bengaluru. I enjoy learning how software is designed, developed and improved, and I’m steadily strengthening my programming and problem-solving skills through coursework and hands-on practice.</p>
+            <p>My interests include Artificial Intelligence, Machine Learning and Healthcare Technology. I’m especially interested in exploring how thoughtful technology can support better access to information and improve experiences in healthcare.</p>
+          </article>
+          <aside class="education-card">
+            <span class="label">Education</span>
+            <h3>Bachelor of Technology</h3>
+            <p>Computer Science and Engineering</p>
+            <div class="education-meta">
+              <span class="chip">REVA University</span>
+              <span class="chip">Bengaluru</span>
+              <span class="chip">3rd Semester</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Selected work</span>
+          <h2>Projects & practice</h2>
+          <p class="section-intro">A few learning experiences that reflect my growing interest in programming, collaboration and problem-solving.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <span class="project-number">PROJECT 01</span>
+            <h3>Hello World – C Programming</h3>
+            <p>A beginner C programming project focused on writing, compiling and running a simple program while becoming familiar with the development workflow.</p>
+            <a class="project-link" href="https://github.com/SuchetaH/HelloWorld" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+          </article>
+          <article class="project-card">
+            <span class="project-number">PROJECT 02</span>
+            <h3>GitHub Collaboration Using GitLens and Live Share</h3>
+            <p>A collaborative programming exercise with a peer, using Visual Studio Code Live Share for shared coding, GitLens to explore version history, and GitHub for collaboration and commits.</p>
+            <span class="project-link">Collaborative learning experience</span>
+          </article>
+          <article class="project-card">
+            <span class="project-number">PROJECT 03</span>
+            <h3>LeetCode Problem-Solving</h3>
+            <p>Consistent practice with programming challenges involving arrays, strings, searching and other foundational problem-solving patterns.</p>
+            <a class="project-link" href="https://github.com/SuchetaH/leetcode-solutions" target="_blank" rel="noopener noreferrer">View solutions on GitHub ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">My toolkit</span>
+          <h2>Skills I’m developing</h2>
+          <p class="section-intro">A growing set of programming languages, tools and practical skills that I use in my learning journey.</p>
+        </div>
+        <div class="skills-wrap" aria-label="Skills list">
+          <span class="skill">C</span>
+          <span class="skill">Java</span>
+          <span class="skill">Basic Python</span>
+          <span class="skill">Git and GitHub</span>
+          <span class="skill">Visual Studio Code</span>
+          <span class="skill">GitLens</span>
+          <span class="skill">Live Share</span>
+          <span class="skill">Problem Solving</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="goals">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Looking ahead</span>
+          <h2>Career goals</h2>
+        </div>
+        <div class="goals-grid">
+          <article class="goal-card">
+            <h3>Technology with a human purpose</h3>
+            <p>My goal is to build a strong foundation in computer science and grow my skills in artificial intelligence and machine learning. I’m particularly interested in combining these fields with healthcare to create useful, responsible and accessible solutions. As I learn, I hope to take on meaningful projects, collaborate with others and turn ideas into technology that can make a positive impact.</p>
+          </article>
+          <aside class="goal-aside">
+            <span class="section-kicker" style="color:#e7d7b7">Areas of interest</span>
+            <div class="big-word">AI ×<br>Healthcare</div>
+            <p>Exploring the intersection of intelligent systems, innovation and better healthcare experiences.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-inner">
+        <div>
+          <span class="section-kicker">Let’s connect</span>
+          <h2>Open to learning<br>and collaborating.</h2>
+          <p>I’m always glad to connect with fellow learners, explore ideas and collaborate on projects that make technology useful.</p>
+        </div>
+        <a class="button button-primary" href="https://github.com/SuchetaH" target="_blank" rel="noopener noreferrer">Visit my GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Sucheta C Halaki</span>
+      <span>Designed with curiosity and a love for learning.</span>
+    </div>
+  </footer>
+</body>
+</html>
